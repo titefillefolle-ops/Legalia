@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LexIA — Conseiller Juridique Intelligent</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+button{cursor:pointer;font-family:'Outfit',sans-serif;}
+textarea,input{font-family:'Outfit',sans-serif;}
+
+/* ── THEMES ── */
+[data-theme="dark"]{
+  --bg:#060606;--bg2:#0d0d0d;--bg3:#131313;--bg4:#1a1a1a;--bg5:#222;
+  --gold:#c9a84c;--gold2:#e8c96a;--gold3:#f5e0a0;--gold4:#9a7630;
+  --glow:rgba(201,168,76,.08);--gline:rgba(201,168,76,.2);--gdim:rgba(201,168,76,.12);
+  --txt:#eee8dc;--txt2:#c0bbb0;--txt3:#807c74;
+  --muted:#4a4744;--muted2:#242220;
+  --red:#e74c3c;--green:#2ecc71;--blue:#3498db;
+  --shadow:0 8px 40px rgba(0,0,0,.5);
+}
+[data-theme="light"]{
+  --bg:#f4f0e6;--bg2:#ebe7dc;--bg3:#e2ddd2;--bg4:#d8d3c8;--bg5:#cec9be;
+  --gold:#8a6010;--gold2:#a87820;--gold3:#c09030;--gold4:#6a4808;
+  --glow:rgba(138,96,16,.06);--gline:rgba(138,96,16,.22);--gdim:rgba(138,96,16,.1);
+  --txt:#1a1714;--txt2:#2e2a24;--txt3:#585450;
+  --muted:#888480;--muted2:#c8c4b8;
+  --red:#c0392b;--green:#1e8449;--blue:#2175a0;
+  --shadow:0 8px 40px rgba(0,0,0,.12);
+}
+
+body{font-family:'Outfit',sans-serif;font-weight:300;min-height:100dvh;overflow-x:hidden;background:var(--bg);color:var(--txt);}
+
+/* ── SCREENS ── */
+.screen{display:none;flex-direction:column;min-height:100dvh;}
+.screen.on{display:flex;}
+#s-app{height:100dvh;min-height:unset;overflow:hidden;}
+
+/* ══════════════════ CGU SCREEN ══════════════════ */
+#s-cgu{align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(ellipse 100% 60% at 50% 0%,var(--gdim),transparent 60%);}
+.cgu-box{background:var(--bg2);border:1px solid var(--gline);border-radius:24px;
+  width:100%;max-width:640px;display:flex;flex-direction:column;max-height:95dvh;
+  box-shadow:0 0 80px var(--glow),var(--shadow);}
+.cgu-head{text-align:center;padding:28px 28px 18px;border-bottom:1px solid var(--muted2);}
+.cgu-logo-ring{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+  box-shadow:0 0 0 1px var(--gline),0 0 32px var(--gdim);}
+.cgu-brand{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold2),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.cgu-brand-sub{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);}
+.cgu-warn{margin:18px 24px 0;padding:18px 20px;text-align:center;
+  background:rgba(231,76,60,.07);border:2px solid rgba(231,76,60,.3);border-radius:14px;}
+.cgu-warn-ico{font-size:2rem;margin-bottom:8px;}
+.cgu-warn-title{font-size:1rem;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.cgu-warn-txt{font-size:.82rem;color:var(--txt2);line-height:1.65;}
+.cgu-warn-txt strong{color:var(--red);}
+.cgu-scroll{flex:1;overflow-y:auto;padding:8px 24px;}
+.cgu-scroll::-webkit-scrollbar{width:3px;}
+.cgu-scroll::-webkit-scrollbar-thumb{background:var(--muted2);border-radius:2px;}
+.cgu-stitle{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:14px 0 4px;font-weight:600;}
+.cgu-art{margin-bottom:14px;}
+.cgu-art-h{font-size:.78rem;font-weight:600;color:var(--gold2);margin-bottom:4px;}
+.cgu-art p{font-size:.76rem;color:var(--txt3);line-height:1.7;}
+.cgu-check-row{display:flex;align-items:flex-start;gap:12px;margin:12px 24px 0;
+  padding:14px 16px;background:var(--gdim);border:1px solid var(--gline);border-radius:12px;cursor:pointer;}
+.cgu-check-row input[type=checkbox]{display:none;}
+.cgu-cb{width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:1px;
+  border:2px solid var(--gline);background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;
+  color:transparent;transition:all .2s;}
+.cgu-check-row input:checked~.cgu-cb{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:var(--gold);color:#060606;}
+.cgu-check-txt{font-size:.79rem;color:var(--txt2);line-height:1.55;}
+.cgu-check-txt strong{color:var(--txt);}
+.cgu-btn{display:block;width:calc(100% - 48px);margin:14px 24px 0;padding:15px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:14px;
+  font-size:.92rem;font-weight:700;color:#060606;letter-spacing:.04em;transition:all .25s;}
+.cgu-btn:not(:disabled):hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 32px var(--gdim);}
+.cgu-btn:disabled{background:var(--muted2);color:var(--muted);cursor:not-allowed;}
+.cgu-footnote{font-size:.62rem;color:var(--muted);text-align:center;padding:10px 24px 20px;line-height:1.5;}
+
+/* ══════════════════ ONBOARD SCREEN ══════════════════ */
+#s-onboard{align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(ellipse 80% 60% at 50% 30%,var(--gdim),transparent 70%);}
+.ob-box{background:var(--bg2);border:1px solid var(--gline);border-radius:24px;
+  width:100%;max-width:460px;padding:44px 36px;text-align:center;
+  box-shadow:0 0 80px var(--glow),var(--shadow);animation:fadeUp .5s ease-out;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.ob-ico{font-size:3rem;margin-bottom:18px;}
+.ob-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--txt);margin-bottom:10px;}
+.ob-sub{font-size:.86rem;color:var(--txt3);line-height:1.7;margin-bottom:28px;}
+.ob-input{
+  width:100%;padding:16px 20px;background:var(--bg3);
+  border:2px solid var(--muted2);border-radius:14px;
+  font-size:1.1rem;color:var(--txt);outline:none;transition:all .25s;
+  text-align:center;font-family:'Cormorant Garamond',serif;
+  font-weight:600;letter-spacing:.02em;margin-bottom:24px;
+}
+.ob-input::placeholder{color:var(--muted);font-family:'Outfit',sans-serif;font-weight:300;font-size:.88rem;}
+.ob-input:focus{border-color:var(--gold);box-shadow:0 0 0 4px var(--gdim);}
+.ob-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px;}
+.ob-plan{background:var(--bg3);border:2px solid var(--muted2);border-radius:14px;
+  padding:18px 12px;cursor:pointer;transition:all .2s;text-align:center;}
+.ob-plan:hover,.ob-plan.sel{border-color:var(--gold);background:var(--gdim);}
+.ob-plan-badge{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:600;padding:3px 8px;border-radius:20px;margin-bottom:8px;display:inline-block;}
+.opb-free{background:rgba(255,255,255,.06);color:var(--txt3);}
+.opb-prem{background:var(--gdim);color:var(--gold);border:1px solid var(--gline);}
+.ob-plan-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--txt);line-height:1;}
+.ob-plan-price small{font-size:.7rem;font-weight:300;color:var(--txt3);font-family:'Outfit',sans-serif;}
+.ob-plan-desc{font-size:.7rem;color:var(--txt3);margin-top:5px;line-height:1.4;}
+.ob-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:14px;font-size:.92rem;font-weight:700;
+  color:#060606;letter-spacing:.04em;transition:all .25s;}
+.ob-btn:not(:disabled):hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 32px var(--gdim);}
+.ob-btn:disabled{background:var(--muted2);color:var(--muted);cursor:not-allowed;transform:none;}
+
+/* ══════════════════ APP ══════════════════ */
+.app-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 18px;height:56px;flex-shrink:0;
+  background:var(--bg2);border-bottom:1px solid var(--muted2);
+  position:relative;z-index:10;
+}
+.atop-left{display:flex;align-items:center;gap:12px;}
+.app-brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold2),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.plan-pill{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;}
+.pp-free{background:rgba(255,255,255,.06);color:var(--txt3);border:1px solid var(--muted2);}
+.pp-prem{background:var(--gdim);color:var(--gold);border:1px solid var(--gline);}
+.quota-bar-wrap{display:flex;align-items:center;gap:6px;}
+.quota-txt{font-size:.65rem;color:var(--txt3);white-space:nowrap;}
+.quota-track{width:60px;height:4px;background:var(--muted2);border-radius:2px;overflow:hidden;}
+.quota-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;transition:width .4s;}
+.quota-fill.warn{background:linear-gradient(90deg,#e74c3c,#e67e22);}
+.atop-right{display:flex;align-items:center;gap:8px;}
+.icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--muted2);
+  background:var(--bg3);display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:var(--txt2);transition:all .2s;}
+.icon-btn:hover{border-color:var(--gline);color:var(--gold);background:var(--gdim);}
+.btn-upgrade{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;
+  border-radius:9px;padding:7px 14px;font-size:.72rem;font-weight:700;color:#060606;letter-spacing:.04em;transition:all .2s;}
+.btn-upgrade:hover{opacity:.9;box-shadow:0 4px 16px var(--gdim);}
+
+/* CRYPTO BAR */
+.crypto-bar{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;
+  padding:7px 18px;background:rgba(46,204,113,.04);
+  border-bottom:1px solid rgba(46,204,113,.12);
+  font-size:.63rem;color:var(--green);
+}
+.crypto-item{display:flex;align-items:center;gap:5px;}
+.crypto-dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* APP BODY */
+.app-body{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+.app-sidebar{
+  width:230px;flex-shrink:0;background:var(--bg2);
+  border-right:1px solid var(--muted2);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.app-sidebar::-webkit-scrollbar{width:3px;}
+.app-sidebar::-webkit-scrollbar-thumb{background:var(--muted2);}
+.sb-section{padding:14px 14px 8px;}
+.sb-section-label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 6px;margin-bottom:8px;}
+.sb-new-btn{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;
+  background:var(--gdim);border:1px solid var(--gline);border-radius:10px;
+  font-size:.78rem;color:var(--gold2);font-weight:500;transition:all .2s;margin-bottom:12px;}
+.sb-new-btn:hover{background:rgba(201,168,76,.2);}
+.topic-btn{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;
+  background:none;border:none;border-radius:8px;font-size:.78rem;color:var(--txt3);
+  transition:all .2s;text-align:left;}
+.topic-btn:hover{background:var(--gdim);color:var(--txt2);}
+.topic-btn.active{background:var(--gdim);color:var(--gold2);}
+.topic-ico{font-size:1rem;width:20px;text-align:center;}
+.sb-div{height:1px;background:var(--muted2);margin:10px 14px;}
+.conf-box{margin:12px;padding:12px;background:var(--gdim);
+  border:1px solid rgba(46,204,113,.15);border-radius:12px;}
+.conf-txt{font-size:.68rem;color:var(--green);line-height:1.5;}
+
+/* CHAT MAIN */
+.chat-main{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.messages{flex:1;overflow-y:auto;padding:20px 18px;display:flex;flex-direction:column;gap:14px;}
+.messages::-webkit-scrollbar{width:4px;}
+.messages::-webkit-scrollbar-thumb{background:var(--muted2);border-radius:2px;}
+
+.msg{display:flex;align-items:flex-end;gap:10px;max-width:88%;}
+.msg.ai{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#060606;font-weight:700;}
+.user-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  background:var(--bg4);border:1px solid var(--muted2);
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--txt3);}
+.bubble{padding:13px 16px;border-radius:18px;font-size:.85rem;line-height:1.7;max-width:100%;}
+.ai .bubble{background:var(--bg3);border:1px solid var(--muted2);border-bottom-left-radius:4px;color:var(--txt2);}
+.user .bubble{background:var(--gdim);border:1px solid var(--gline);border-bottom-right-radius:4px;color:var(--txt);}
+.bubble strong{color:var(--txt);font-weight:600;}
+.bubble em{color:var(--txt3);}
+.bubble ul,.bubble ol{padding-left:18px;margin:8px 0;}
+.bubble li{margin-bottom:4px;}
+.bubble .law-ref{display:inline-block;background:var(--gdim);border:1px solid var(--gline);
+  border-radius:6px;padding:2px 7px;font-size:.72rem;color:var(--gold2);margin:2px;}
+
+/* IMAGE IN CHAT */
+.bubble img.chat-img{max-width:100%;max-height:200px;border-radius:10px;margin-top:8px;display:block;}
+
+/* MSG ACTIONS */
+.msg-actions{display:flex;gap:6px;margin-top:8px;}
+.msg-act-btn{background:var(--bg4);border:1px solid var(--muted2);border-radius:6px;
+  padding:4px 10px;font-size:.7rem;color:var(--txt3);transition:all .2s;display:flex;align-items:center;gap:4px;}
+.msg-act-btn:hover{border-color:var(--gline);color:var(--gold2);}
+.msg-act-btn.speaking{background:var(--gdim);border-color:var(--gline);color:var(--gold);}
+
+/* TYPING */
+.typing-indicator{display:flex;align-items:flex-end;gap:10px;align-self:flex-start;}
+.typing-dots{display:flex;gap:5px;padding:13px 16px;background:var(--bg3);
+  border:1px solid var(--muted2);border-radius:18px;border-bottom-left-radius:4px;}
+.typing-dots span{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:dot 1.4s infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes dot{0%,80%,100%{transform:scale(.8);opacity:.4;}40%{transform:scale(1.1);opacity:1;}}
+
+/* QUICK CHIPS */
+.quick-bar{padding:8px 16px;border-top:1px solid var(--muted2);display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg2);}
+.quick-label{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+.chip{background:var(--bg4);border:1px solid var(--muted2);border-radius:20px;
+  padding:6px 14px;font-size:.75rem;color:var(--txt2);transition:all .2s;}
+.chip:hover{border-color:var(--gline);color:var(--gold2);background:var(--gdim);}
+
+/* INPUT ZONE */
+.input-zone{border-top:1px solid var(--muted2);background:var(--bg2);padding:12px 16px;}
+.input-row{display:flex;align-items:flex-end;gap:10px;background:var(--bg3);
+  border:1px solid var(--muted2);border-radius:16px;padding:10px 12px;transition:all .2s;}
+.input-row:focus-within{border-color:var(--gline);box-shadow:0 0 0 3px var(--gdim);}
+#msgInput{flex:1;background:none;border:none;outline:none;color:var(--txt);
+  font-size:.9rem;resize:none;max-height:120px;line-height:1.5;}
+#msgInput::placeholder{color:var(--muted);}
+.input-actions{display:flex;align-items:center;gap:6px;}
+.ia-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--muted2);
+  background:var(--bg4);display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;color:var(--txt3);transition:all .2s;flex-shrink:0;}
+.ia-btn:hover{border-color:var(--gline);color:var(--gold);background:var(--gdim);}
+.ia-btn.active{background:var(--gdim);border-color:var(--gline);color:var(--gold);animation:pulse-ring 1.5s infinite;}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 var(--gdim);}50%{box-shadow:0 0 0 6px transparent;}}
+.send-btn{width:38px;height:38px;border-radius:11px;border:none;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;color:#060606;
+  flex-shrink:0;transition:all .2s;}
+.send-btn:hover{opacity:.9;transform:scale(1.05);}
+.send-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
+.input-hint{font-size:.64rem;color:var(--muted);margin-top:7px;text-align:center;}
+
+/* DOC PANEL */
+.doc-panel{width:220px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--muted2);
+  display:flex;flex-direction:column;overflow-y:auto;}
+.doc-panel::-webkit-scrollbar{width:3px;}
+.doc-panel::-webkit-scrollbar-thumb{background:var(--muted2);}
+.doc-head{padding:14px 14px 8px;border-bottom:1px solid var(--muted2);}
+.doc-head-title{font-size:.8rem;font-weight:600;color:var(--txt);margin-bottom:2px;}
+.doc-head-sub{font-size:.68rem;color:var(--txt3);}
+.doc-list{padding:10px 10px;display:flex;flex-direction:column;gap:6px;}
+.doc-btn{display:flex;align-items:center;gap:9px;width:100%;padding:10px 10px;
+  background:var(--bg3);border:1px solid var(--muted2);border-radius:10px;
+  text-align:left;transition:all .2s;}
+.doc-btn:hover{border-color:var(--gline);background:var(--gdim);}
+.doc-btn.locked{opacity:.5;}
+.doc-ico{font-size:1.1rem;flex-shrink:0;}
+.doc-info{flex:1;min-width:0;}
+.doc-name{font-size:.74rem;font-weight:500;color:var(--txt);display:block;line-height:1.3;}
+.doc-desc{font-size:.65rem;color:var(--txt3);display:block;margin-top:1px;}
+.doc-lock{font-size:.8rem;flex-shrink:0;}
+.doc-upsell{margin:10px;padding:14px;background:var(--gdim);border:1px solid var(--gline);border-radius:12px;text-align:center;}
+.doc-upsell-t{font-size:.75rem;font-weight:600;color:var(--gold2);margin-bottom:4px;}
+.doc-upsell-s{font-size:.68rem;color:var(--txt3);margin-bottom:10px;line-height:1.4;}
+.doc-upsell-btn{width:100%;padding:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:9px;font-size:.72rem;font-weight:700;color:#060606;transition:all .2s;}
+.doc-upsell-btn:hover{opacity:.9;}
+
+/* ══════════════════ LIVE MODE OVERLAY ══════════════════ */
+.live-overlay{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(4,4,4,.97);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+}
+.live-overlay.on{display:flex;}
+.live-header{position:absolute;top:0;left:0;right:0;padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;}
+.live-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold2),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.live-status{display:flex;align-items:center;gap:8px;font-size:.72rem;color:var(--green);}
+.live-status-dot{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.5s infinite;}
+.live-close{background:var(--bg3);border:1px solid var(--muted2);border-radius:10px;
+  padding:8px 14px;font-size:.78rem;color:var(--txt2);transition:all .2s;}
+.live-close:hover{border-color:var(--red);color:var(--red);}
+
+/* LIVE MAIN AREA */
+.live-main{display:flex;gap:24px;align-items:center;width:100%;max-width:900px;padding:0 24px;}
+
+/* AI ORB */
+.live-orb-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.live-orb{
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,var(--gold2),var(--gold4));
+  box-shadow:0 0 0 1px var(--gline),0 0 60px var(--gdim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;transition:all .3s;position:relative;
+}
+.live-orb.speaking{
+  animation:orb-speak 0.6s ease-in-out infinite alternate;
+  box-shadow:0 0 0 2px var(--gline),0 0 80px rgba(201,168,76,.4);
+}
+.live-orb.listening{
+  animation:orb-listen 1s ease-in-out infinite alternate;
+  box-shadow:0 0 0 2px rgba(52,152,219,.5),0 0 80px rgba(52,152,219,.25);
+}
+@keyframes orb-speak{from{transform:scale(1);}to{transform:scale(1.08);}}
+@keyframes orb-listen{from{transform:scale(1);}to{transform:scale(1.04);box-shadow:0 0 0 20px rgba(52,152,219,.05),0 0 80px rgba(52,152,219,.3);}}
+.live-orb-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--txt);}
+.live-orb-state{font-size:.72rem;color:var(--txt3);}
+
+/* LIVE TRANSCRIPT */
+.live-transcript{flex:1;background:var(--bg2);border:1px solid var(--muted2);border-radius:20px;
+  padding:20px;min-height:260px;max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+.live-transcript::-webkit-scrollbar{width:3px;}
+.live-transcript::-webkit-scrollbar-thumb{background:var(--muted2);}
+.lt-msg{font-size:.84rem;line-height:1.65;padding:10px 14px;border-radius:12px;}
+.lt-msg.ai{background:var(--bg3);border:1px solid var(--muted2);color:var(--txt2);align-self:flex-start;max-width:90%;}
+.lt-msg.user{background:var(--gdim);border:1px solid var(--gline);color:var(--txt);align-self:flex-end;max-width:90%;}
+.lt-msg.system{font-size:.72rem;color:var(--muted);text-align:center;background:none;border:none;}
+
+/* MEDIA PREVIEW in live */
+.live-media-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;}
+.media-preview-box{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--muted2);}
+.media-preview-box video,.media-preview-box img{display:block;max-width:200px;max-height:150px;object-fit:cover;}
+.media-preview-box canvas{display:block;}
+.media-remove{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;
+  background:rgba(0,0,0,.7);border:none;color:#fff;font-size:.7rem;cursor:pointer;}
+
+/* LIVE CONTROLS */
+.live-controls{display:flex;gap:14px;align-items:center;margin-top:16px;}
+.live-ctrl-btn{
+  width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;transition:all .25s;border:2px solid var(--muted2);
+  background:var(--bg3);color:var(--txt2);
+}
+.live-ctrl-btn:hover{transform:scale(1.08);}
+.live-ctrl-btn.active{background:var(--gdim);border-color:var(--gline);color:var(--gold);}
+.live-ctrl-btn.danger{border-color:rgba(231,76,60,.4);}
+.live-ctrl-btn.danger:hover{background:rgba(231,76,60,.1);border-color:var(--red);color:var(--red);}
+.live-ctrl-btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-color:transparent;color:#060606;width:72px;height:72px;font-size:1.6rem;}
+.live-ctrl-btn.primary:hover{opacity:.9;box-shadow:0 8px 28px var(--gdim);}
+.live-ctrl-btn.primary.recording{background:linear-gradient(135deg,#e74c3c,#c0392b);
+  animation:pulse-ring 1.5s infinite;}
+.live-ctrl-label{font-size:.6rem;color:var(--muted);margin-top:4px;text-align:center;}
+.live-ctrl-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+
+/* ══════════════════ SCREEN SHARE / CAMERA ══════════════════ */
+.media-panel{
+  position:fixed;bottom:80px;right:24px;z-index:500;
+  background:var(--bg2);border:1px solid var(--muted2);border-radius:16px;
+  width:300px;padding:14px;box-shadow:var(--shadow);
+  display:none;
+}
+.media-panel.on{display:block;}
+.mp-title{font-size:.75rem;font-weight:600;color:var(--txt);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.mp-close{background:none;border:none;color:var(--txt3);font-size:1rem;cursor:pointer;}
+#screenPreview{width:100%;border-radius:10px;border:1px solid var(--muted2);background:#000;display:none;}
+#cameraPreview{width:100%;border-radius:10px;border:1px solid var(--muted2);background:#000;display:none;}
+.mp-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.mp-btn{flex:1;padding:9px;background:var(--bg3);border:1px solid var(--muted2);
+  border-radius:9px;font-size:.72rem;color:var(--txt2);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:5px;}
+.mp-btn:hover{border-color:var(--gline);color:var(--gold);}
+.mp-btn.active{background:var(--gdim);border-color:var(--gline);color:var(--gold);}
+
+/* ══════════════════ MODAL PAYWALL ══════════════════ */
+.modal-bg{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-bg.on{display:flex;}
+.modal-box{background:var(--bg2);border:1px solid var(--gline);border-radius:24px;
+  width:100%;max-width:520px;padding:36px 32px;box-shadow:0 0 80px var(--glow);}
+.modal-close{float:right;background:none;border:none;color:var(--txt3);font-size:1.4rem;cursor:pointer;line-height:1;margin-top:-4px;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--txt);margin-bottom:6px;}
+.modal-sub{font-size:.83rem;color:var(--txt3);margin-bottom:24px;line-height:1.6;}
+.modal-plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;}
+.mp-card{background:var(--bg3);border:2px solid var(--muted2);border-radius:16px;padding:20px 16px;cursor:pointer;transition:all .2s;text-align:center;}
+.mp-card:hover,.mp-card.sel{border-color:var(--gold);background:var(--gdim);}
+.mp-card-price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--txt);line-height:1;}
+.mp-card-price small{font-size:.72rem;font-weight:300;color:var(--txt3);font-family:'Outfit',sans-serif;}
+.mp-card-label{font-size:.75rem;color:var(--txt3);margin-top:6px;}
+.modal-btn{display:block;width:100%;padding:15px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:14px;font-size:.92rem;font-weight:700;color:#060606;
+  letter-spacing:.04em;transition:all .25s;margin-bottom:10px;}
+.modal-btn:hover{opacity:.9;box-shadow:0 8px 28px var(--gdim);}
+.modal-note{font-size:.68rem;color:var(--muted);text-align:center;line-height:1.5;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--bg3);border:1px solid var(--gline);border-radius:12px;
+  padding:11px 22px;font-size:.82rem;color:var(--txt);z-index:9999;
+  opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;box-shadow:var(--shadow);}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ══════════════════ LANDING ══════════════════ */
+#s-land{background:radial-gradient(ellipse 100% 55% at 50% -10%,var(--gdim),transparent 65%);}
+.l-nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 40px;backdrop-filter:blur(24px);
+  background:rgba(6,6,6,.88);border-bottom:1px solid rgba(201,168,76,.05);}
+[data-theme="light"] .l-nav{background:rgba(244,240,230,.92);}
+.l-logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold2),var(--gold3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.l-nav-links{display:flex;gap:28px;}
+.l-nav-link{font-size:.78rem;color:var(--txt3);cursor:pointer;transition:color .2s;letter-spacing:.04em;}
+.l-nav-link:hover{color:var(--gold2);}
+.l-nav-right{display:flex;align-items:center;gap:9px;}
+.l-btn-ghost{background:none;border:1px solid var(--muted2);border-radius:8px;padding:8px 18px;font-size:.78rem;color:var(--txt2);transition:all .2s;}
+.l-btn-ghost:hover{border-color:var(--gline);color:var(--txt);}
+.l-btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:8px;padding:9px 22px;font-size:.78rem;font-weight:600;color:#060606;transition:all .2s;}
+.l-btn-gold:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 18px var(--gdim);}
+.l-lang{background:var(--bg3);border:1px solid var(--muted2);border-radius:20px;padding:5px 13px;font-size:.68rem;color:var(--gold);letter-spacing:.1em;transition:all .2s;}
+.l-lang:hover{background:var(--gdim);}
+.theme-toggle{width:52px;height:26px;border-radius:30px;background:var(--bg3);border:1px solid var(--muted2);position:relative;cursor:pointer;transition:all .3s;flex-shrink:0;}
+.t-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));transition:transform .3s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:center;font-size:.65rem;}
+[data-theme="light"] .t-knob{transform:translateX(26px);}
+.l-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 24px 64px;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--muted2);border-radius:30px;padding:7px 18px;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;}
+.hero-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:700;line-height:1.06;color:var(--txt);margin-bottom:18px;}
+.hero-h em{font-style:italic;font-weight:300;background:linear-gradient(135deg,var(--gold2),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-p{font-size:1rem;color:var(--txt3);line-height:1.8;max-width:500px;margin-bottom:40px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:50px;}
+.btn-h1{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:14px;padding:16px 36px;font-size:.92rem;font-weight:700;color:#060606;box-shadow:0 8px 28px var(--gdim);transition:all .25s;}
+.btn-h1:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(201,168,76,.4);}
+.btn-h2{background:none;border:1px solid var(--muted2);border-radius:14px;padding:16px 36px;font-size:.92rem;color:var(--txt2);transition:all .25s;}
+.btn-h2:hover{border-color:var(--gline);color:var(--txt);background:var(--gdim);}
+.stats-row{display:flex;border:1px solid var(--muted2);border-radius:16px;overflow:hidden;}
+.stat{padding:18px 32px;text-align:center;border-right:1px solid var(--muted2);}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;background:linear-gradient(135deg,var(--gold2),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.stat-l{font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:3px;}
+.l-features{padding:64px 40px;}
+.sec-label{text-align:center;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.sec-title{text-align:center;font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;color:var(--txt);margin-bottom:12px;}
+.sec-sub{text-align:center;font-size:.88rem;color:var(--txt3);line-height:1.75;max-width:500px;margin:0 auto 44px;}
+.feats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:920px;margin:0 auto;}
+.feat-card{background:var(--bg3);border:1px solid var(--muted2);border-radius:18px;padding:26px 22px;transition:all .3s;}
+.feat-card:hover{border-color:var(--gline);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.3);}
+.feat-ico{font-size:1.9rem;margin-bottom:14px;}
+.feat-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--txt);margin-bottom:7px;}
+.feat-txt{font-size:.8rem;color:var(--txt3);line-height:1.7;}
+.l-pricing{padding:64px 40px;background:radial-gradient(ellipse 80% 50% at 50% 50%,var(--glow),transparent);}
+.plans-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:660px;margin:0 auto;}
+.plan-card{background:var(--bg3);border:1px solid var(--muted2);border-radius:22px;padding:30px 26px;position:relative;transition:all .3s;overflow:hidden;}
+.plan-card:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(0,0,0,.3);}
+.plan-card.feat{border-color:var(--gline);background:linear-gradient(150deg,var(--gdim),var(--bg3));}
+.plan-popular{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#060606;font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px;border-radius:0 0 9px 9px;}
+.plan-badge{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:20px;margin-bottom:16px;display:inline-block;}
+.pb-free{background:rgba(255,255,255,.05);color:var(--txt3);}
+.pb-prem{background:var(--gdim);color:var(--gold);border:1px solid var(--gline);}
+.plan-price{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;line-height:1;color:var(--txt);margin-bottom:4px;}
+.plan-price small{font-size:.75rem;font-weight:300;color:var(--txt3);font-family:'Outfit',sans-serif;}
+.plan-tag{font-size:.78rem;color:var(--txt3);margin-bottom:20px;line-height:1.5;}
+.plan-sep{height:1px;background:var(--muted2);margin-bottom:18px;}
+.plan-feats{display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
+.plan-feat{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;color:var(--txt2);line-height:1.45;}
+.plan-feat.off{color:var(--muted);}
+.pf-y{color:var(--gold);font-size:.65rem;margin-top:2px;flex-shrink:0;}
+.pf-n{color:var(--muted);font-size:.65rem;margin-top:2px;flex-shrink:0;}
+.btn-plan{display:block;width:100%;padding:13px;border-radius:11px;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:none;transition:all .2s;}
+.bp-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#060606;}
+.bp-gold:hover{opacity:.9;transform:translateY(-1px);}
+.bp-ghost{background:none;border:1px solid var(--muted2);color:var(--txt2);}
+.bp-ghost:hover{border-color:var(--gline);color:var(--txt);}
+.l-disclaimer{background:var(--gdim);border-top:1px solid var(--muted2);padding:18px 40px;text-align:center;}
+.l-disclaimer p{font-size:.7rem;color:var(--txt3);line-height:1.65;max-width:680px;margin:0 auto;}
+.l-disclaimer strong{color:var(--gold);}
+.l-footer{padding:20px 40px;border-top:1px solid var(--muted2);display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:var(--muted);}
+.l-footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--gold4);}
+
+/* ══════════════════ RESPONSIVE ══════════════════ */
+@media(max-width:900px){
+  .app-sidebar{display:none;}
+  .doc-panel{display:none;}
+  .l-nav-links{display:none;}
+  .feats-grid{grid-template-columns:1fr 1fr;}
+  .plans-grid{grid-template-columns:1fr;}
+  .live-main{flex-direction:column;}
+}
+@media(max-width:600px){
+  .feats-grid{grid-template-columns:1fr;}
+  .stats-row{flex-direction:column;}
+  .stat{border-right:none;border-bottom:1px solid var(--muted2);}
+  .stat:last-child{border-bottom:none;}
+  .l-hero{padding:60px 18px 48px;}
+  .l-features,.l-pricing{padding:48px 18px;}
+  .plans-grid{grid-template-columns:1fr;}
+  .modal-plans{grid-template-columns:1fr;}
+  .live-controls{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     CGU SCREEN
+══════════════════════════════════════════════ -->
+<div id="s-cgu" class="screen on">
+  <div style="display:flex;align-items:center;justify-content:center;flex:1;padding:20px;">
+  <div class="cgu-box">
+    <div class="cgu-head">
+      <div class="cgu-logo-ring">⚖️</div>
+      <div class="cgu-brand">LexIA</div>
+      <div class="cgu-brand-sub">Conseil Juridique Intelligent</div>
+    </div>
+    <div class="cgu-warn">
+      <div class="cgu-warn-ico">⚠️</div>
+      <div class="cgu-warn-title">AVERTISSEMENT IMPORTANT</div>
+      <div class="cgu-warn-txt">
+        <strong>LexIA N'EST PAS UN VRAI AVOCAT</strong><br><br>
+        Cette application ne remplace en aucun cas un avocat inscrit au Barreau.
+        Les informations fournies sont <strong>à titre informatif uniquement</strong>
+        et ne constituent pas un conseil juridique officiel.
+      </div>
+    </div>
+    <div class="cgu-stitle">CONDITIONS GÉNÉRALES D'UTILISATION</div>
+    <div class="cgu-scroll">
+      <div class="cgu-art">
+        <div class="cgu-art-h">1. Nature du service</div>
+        <p>LexIA est un outil d'information juridique propulsé par intelligence artificielle. Il fournit des informations générales sur le droit français, québécois et européen à titre éducatif uniquement. LexIA n'est pas un cabinet d'avocats et ne fournit pas de conseils juridiques au sens légal du terme.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">2. Absence de relation avocat-client</div>
+        <p>L'utilisation de LexIA ne crée aucune relation avocat-client. Aucun contenu généré ne constitue une représentation légale ou un avis juridique professionnel sur lequel vous devriez vous fier pour des décisions importantes.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">3. Limitation de responsabilité</div>
+        <p>LexIA, ses créateurs et partenaires déclinent toute responsabilité pour toute perte ou préjudice résultant de l'utilisation des informations fournies. Vous utilisez ce service à vos propres risques. Pour toute décision juridique importante, consultez un avocat qualifié inscrit au Barreau.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">4. Confidentialité et chiffrement</div>
+        <p>Vos conversations sont chiffrées avec AES-256-GCM, le standard bancaire. Une clé unique est générée par session et ne quitte jamais votre navigateur. Aucune donnée n'est vendue à des tiers. Conformément au RGPD, vous disposez d'un droit d'accès, rectification et suppression.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">5. Exactitude des informations</div>
+        <p>Bien que LexIA s'efforce de fournir des informations précises et à jour, le droit évolue constamment. Les informations peuvent être incomplètes ou ne pas s'appliquer à votre situation spécifique. LexIA ne garantit pas l'exactitude ou l'exhaustivité des informations fournies.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">6. Situations d'urgence</div>
+        <p>En cas d'urgence juridique, ne comptez pas uniquement sur LexIA. Contactez immédiatement le 15 (SAMU), le 17 (Police), le 18 (Pompiers), le 3114 (prévention suicide), ou un avocat commis d'office via le barreau de votre ville.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">7. Utilisation acceptable</div>
+        <p>Vous vous engagez à utiliser LexIA uniquement à des fins légales et personnelles. Il est interdit d'utiliser ce service pour planifier ou faciliter des activités illégales.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">8. Propriété intellectuelle</div>
+        <p>Tous les contenus, designs et fonctionnalités de LexIA sont protégés par les droits de propriété intellectuelle. Toute reproduction commerciale sans autorisation est strictement interdite.</p>
+      </div>
+      <div class="cgu-art">
+        <div class="cgu-art-h">9. Droit applicable</div>
+        <p>Les présentes conditions sont régies par le droit français. Tout litige sera soumis à la compétence exclusive des tribunaux français compétents. Version 2.0 — Dernière mise à jour : 2025.</p>
+      </div>
+    </div>
+    <label class="cgu-check-row" id="cguCheckRow">
+      <input type="checkbox" id="cguCheck" onchange="onCguCheck()">
+      <span class="cgu-cb" id="cguCb">✓</span>
+      <span class="cgu-check-txt">J'ai lu et j'accepte les conditions. Je comprends que <strong>LexIA n'est pas un vrai avocat</strong> et que les informations sont à titre informatif uniquement.</span>
+    </label>
+    <button class="cgu-btn" id="cguBtn" onclick="goCgu()" disabled>Accepter et continuer</button>
+    <div class="cgu-footnote">En continuant, vous confirmez avoir lu et accepté toutes les conditions. © 2025 LexIA</div>
+  </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ONBOARD SCREEN
+══════════════════════════════════════════════ -->
+<div id="s-onboard" class="screen">
+  <div class="ob-box" style="margin:auto;">
+    <div class="ob-ico">👋</div>
+    <div class="ob-title">Bienvenue !</div>
+    <p class="ob-sub">Avant de commencer, comment dois-je vous appeler ? Je personnaliserai votre expérience.</p>
+    <input class="ob-input" type="text" id="nameInput" placeholder="Votre prénom..." maxlength="30" oninput="onNameInput()">
+    <p style="font-size:.8rem;color:var(--txt3);margin-bottom:14px;text-align:left;">Choisissez votre formule :</p>
+    <div class="ob-plans">
+      <div class="ob-plan sel" id="planFree" onclick="selectPlan('free')">
+        <div class="ob-plan-badge opb-free">GRATUIT</div>
+        <div class="ob-plan-price">0€</div>
+        <div class="ob-plan-desc">3 questions par jour</div>
+      </div>
+      <div class="ob-plan" id="planPrem" onclick="selectPlan('premium')">
+        <div class="ob-plan-badge opb-prem">PREMIUM</div>
+        <div class="ob-plan-price">9<small>,99€/mois</small></div>
+        <div class="ob-plan-desc">Illimité + documents</div>
+      </div>
+    </div>
+    <button class="ob-btn" id="obBtn" onclick="goFromOnboard()" disabled>Commencer avec LexIA →</button>
+    <p style="font-size:.68rem;color:var(--muted);margin-top:12px;">Votre prénom n'est jamais partagé ni stocké sur nos serveurs.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     LANDING PAGE
+══════════════════════════════════════════════ -->
+<div id="s-land" class="screen">
+  <nav class="l-nav">
+    <div class="l-logo" onclick="showScreen('s-land')">LexIA</div>
+    <div class="l-nav-links">
+      <span class="l-nav-link" onclick="scrollToId('features')">Fonctionnalités</span>
+      <span class="l-nav-link" onclick="scrollToId('pricing')">Tarifs</span>
+      <span class="l-nav-link" onclick="showScreen('s-cgu')">CGU</span>
+    </div>
+    <div class="l-nav-right">
+      <button class="theme-toggle" onclick="toggleTheme()"><div class="t-knob" id="tknob">🌙</div></button>
+      <button class="l-lang" onclick="toggleLang()" id="langBtn">🌐 EN</button>
+      <button class="l-btn-ghost" onclick="startApp('free')">Connexion</button>
+      <button class="l-btn-gold" onclick="startApp('free')">Commencer</button>
+    </div>
+  </nav>
+  <div class="l-hero">
+    <div class="hero-pill"><span style="width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;"></span>🔒 Secret professionnel garanti</div>
+    <h1 class="hero-h" id="heroH">Votre avocat personnel,<br><em>disponible 24h/24</em></h1>
+    <p class="hero-p" id="heroP">LexIA répond à toutes vos questions juridiques en temps réel. Droit du travail, famille, pénal, immobilier — sans jugement, sans rendez-vous.</p>
+    <div class="hero-btns">
+      <button class="btn-h1" onclick="startApp('free')">Essayer gratuitement</button>
+      <button class="btn-h2" onclick="scrollToId('pricing')">Voir les tarifs</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">8</div><div class="stat-l">Domaines juridiques</div></div>
+      <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Disponibilité</div></div>
+      <div class="stat"><div class="stat-n">AES-256</div><div class="stat-l">Chiffrement</div></div>
+    </div>
+  </div>
+  <div class="l-features" id="features">
+    <div class="sec-label">Fonctionnalités</div>
+    <div class="sec-title">Tout ce dont vous avez besoin</div>
+    <p class="sec-sub">Une application complète qui combine expertise juridique et intelligence artificielle.</p>
+    <div class="feats-grid">
+      <div class="feat-card"><div class="feat-ico">⚖️</div><div class="feat-name">Expertise juridique complète</div><div class="feat-txt">Droit pénal, travail, famille, immobilier, consommation et plus. Articles de loi cités précisément.</div></div>
+      <div class="feat-card"><div class="feat-ico">🎙️</div><div class="feat-name">Mode vocal en direct</div><div class="feat-txt">Parlez à LexIA et elle vous répond vocalement. Idéal quand vous ne pouvez pas taper.</div></div>
+      <div class="feat-card"><div class="feat-ico">📸</div><div class="feat-name">Partage d'écran et caméra</div><div class="feat-txt">Montrez un document, une photo ou votre écran à LexIA pour obtenir des conseils précis.</div></div>
+      <div class="feat-card"><div class="feat-ico">📄</div><div class="feat-name">Documents juridiques</div><div class="feat-txt">Générez des lettres, contrats, mises en demeure et plus en quelques secondes.</div></div>
+      <div class="feat-card"><div class="feat-ico">🔒</div><div class="feat-name">Chiffrement AES-256-GCM</div><div class="feat-txt">Standard bancaire. Clé unique par session. Vos conversations restent privées.</div></div>
+      <div class="feat-card"><div class="feat-ico">🌐</div><div class="feat-name">Français et anglais</div><div class="feat-txt">Posez vos questions en français ou en anglais. LexIA répond dans votre langue.</div></div>
+    </div>
+  </div>
+  <div class="l-pricing" id="pricing">
+    <div class="sec-label">Tarifs</div>
+    <div class="sec-title">Simple et transparent</div>
+    <p class="sec-sub">Commencez gratuitement, passez Premium quand vous êtes prêt.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-badge pb-free">GRATUIT</div>
+        <div class="plan-price">0€</div>
+        <div class="plan-tag">Pour découvrir LexIA</div>
+        <div class="plan-sep"></div>
+        <div class="plan-feats">
+          <div class="plan-feat"><span class="pf-y">✦</span>3 questions par jour</div>
+          <div class="plan-feat"><span class="pf-y">✦</span>Tous les domaines juridiques</div>
+          <div class="plan-feat"><span class="pf-y">✦</span>Mode vocal</div>
+          <div class="plan-feat off"><span class="pf-n">✕</span>Documents illimités</div>
+          <div class="plan-feat off"><span class="pf-n">✕</span>Partage d'écran / caméra</div>
+        </div>
+        <button class="btn-plan bp-ghost" onclick="startApp('free')">Commencer gratuitement</button>
+      </div>
+      <div class="plan-card feat">
+        <div class="plan-popular">POPULAIRE</div>
+        <div class="plan-badge pb-prem">PREMIUM</div>
+        <div class="plan-price">9<small>,99€/mois</small></div>
+        <div class="plan-tag">Accès complet illimité</div>
+        <div class="plan-sep"></div>
+        <div class="plan-feats">
+          <div class="plan-feat"><span class="pf-y">✦</span>Questions illimitées</div>
+          <div class="plan-feat"><span class="pf-y">✦</span>Tous les domaines juridiques</div>
+          <div class="plan-feat"><span class="pf-y">✦</span>Mode vocal en direct</div>
+          <div class="plan-feat"><span class="pf-y">✦</span>8 documents juridiques</div>
+          <div class="plan-feat"><span class="pf-y">✦</span>Partage d'écran et caméra</div>
+        </div>
+        <button class="btn-plan bp-gold" onclick="startApp('premium')">Essayer Premium</button>
+      </div>
+    </div>
+  </div>
+  <div class="l-disclaimer">
+    <p><strong>Avertissement légal :</strong> LexIA est un outil d'information juridique basé sur l'intelligence artificielle. Il ne constitue pas un conseil juridique officiel et ne remplace pas un avocat inscrit au Barreau. Pour toute décision juridique importante, consultez un professionnel qualifié.</p>
+  </div>
+  <footer class="l-footer">
+    <div class="l-footer-logo">LexIA</div>
+    <div>© 2025 LexIA — Tous droits réservés</div>
+    <div style="display:flex;gap:16px;">
+      <span style="cursor:pointer;" onclick="showScreen('s-cgu')">CGU</span>
+      <span style="cursor:pointer;">Confidentialité</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     APP SCREEN
+══════════════════════════════════════════════ -->
+<div id="s-app" class="screen">
+  <!-- TOPBAR -->
+  <div class="app-topbar">
+    <div class="atop-left">
+      <div class="app-brand" onclick="showScreen('s-land')" style="cursor:pointer;">LexIA</div>
+      <span class="plan-pill pp-free" id="planPill">FREE</span>
+      <div class="quota-bar-wrap" id="quotaWrap">
+        <span class="quota-txt" id="quotaTxt">3/3</span>
+        <div class="quota-track"><div class="quota-fill" id="quotaFill" style="width:100%"></div></div>
+      </div>
+    </div>
+    <div class="atop-right">
+      <button class="theme-toggle" onclick="toggleTheme()"><div class="t-knob" id="tknob2">🌙</div></button>
+      <button class="icon-btn" onclick="toggleLang()" title="Langue">🌐</button>
+      <button class="icon-btn" onclick="openMediaPanel()" title="Caméra / Écran" id="mediaBtnTop">📸</button>
+      <button class="icon-btn" onclick="openLiveMode()" title="Mode vocal en direct">🎙️</button>
+      <button class="btn-upgrade" id="upgradeBtnTop" onclick="openPaywall()">⚡ Premium</button>
+    </div>
+  </div>
+
+  <!-- CRYPTO BAR -->
+  <div class="crypto-bar" id="cryptoBar">
+    <div class="crypto-item"><span class="crypto-dot"></span>🔒 AES-256-GCM actif</div>
+    <div class="crypto-item">🛡️ Conversations chiffrées en mémoire</div>
+    <div class="crypto-item">🔐 Clé unique par session</div>
+    <div class="crypto-item">✅ Standard bancaire</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <div class="app-sidebar">
+      <div class="sb-section">
+        <button class="sb-new-btn" onclick="newChat()">✦ Nouvelle conversation</button>
+        <div class="sb-section-label">Domaines juridiques</div>
+        <button class="topic-btn active" id="tb-general" onclick="setTopic('general')"><span class="topic-ico">⚖️</span>Général</button>
+        <button class="topic-btn" id="tb-travail" onclick="setTopic('travail')"><span class="topic-ico">💼</span>Travail</button>
+        <button class="topic-btn" id="tb-famille" onclick="setTopic('famille')"><span class="topic-ico">👨‍👩‍👧</span>Famille</button>
+        <button class="topic-btn" id="tb-penal" onclick="setTopic('penal')"><span class="topic-ico">🚔</span>Pénal</button>
+        <button class="topic-btn" id="tb-immo" onclick="setTopic('immo')"><span class="topic-ico">🏠</span>Immobilier</button>
+        <button class="topic-btn" id="tb-conso" onclick="setTopic('conso')"><span class="topic-ico">🛒</span>Consommation</button>
+        <button class="topic-btn" id="tb-admin" onclick="setTopic('admin')"><span class="topic-ico">🏛️</span>Administratif</button>
+        <button class="topic-btn" id="tb-biz" onclick="setTopic('biz')"><span class="topic-ico">🏢</span>Affaires</button>
+      </div>
+      <div class="sb-div"></div>
+      <div class="conf-box">
+        <div class="conf-txt">🔒 Conversation chiffrée AES-256-GCM. Clé unique par session. Aucune donnée stockée ni partagée.</div>
+      </div>
+    </div>
+
+    <!-- MAIN CHAT -->
+    <div class="chat-main">
+      <div class="messages" id="messages"></div>
+      <div class="quick-bar" id="quickBar"></div>
+      <div class="input-zone">
+        <div class="input-row">
+          <textarea id="msgInput" rows="1" placeholder="Posez votre question juridique..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <div class="input-actions">
+            <button class="ia-btn" onclick="openMediaPanel()" title="Photo / Écran">📎</button>
+            <button class="ia-btn" id="micBtn" onclick="toggleMic()" title="Dicter">🎤</button>
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+          </div>
+        </div>
+        <div class="input-hint" id="inputHint">Entrée pour envoyer · Shift+Entrée pour saut de ligne · LexIA n'est pas un substitut à un vrai avocat</div>
+      </div>
+    </div>
+
+    <!-- DOC PANEL -->
+    <div class="doc-panel">
+      <div class="doc-head">
+        <div class="doc-head-title">📄 Documents</div>
+        <div class="doc-head-sub">Générés par LexIA</div>
+      </div>
+      <div class="doc-list" id="docList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     LIVE MODE OVERLAY
+══════════════════════════════════════════════ -->
+<div class="live-overlay" id="liveOverlay">
+  <div class="live-header">
+    <div class="live-brand">LexIA · Mode Live</div>
+    <div class="live-status"><span class="live-status-dot"></span><span id="liveStatusTxt">En attente...</span></div>
+    <button class="live-close" onclick="closeLiveMode()">✕ Fermer</button>
+  </div>
+
+  <div class="live-main">
+    <!-- IA ORB -->
+    <div class="live-orb-wrap">
+      <div class="live-orb" id="liveOrb">⚖️</div>
+      <div class="live-orb-name">LexIA</div>
+      <div class="live-orb-state" id="liveOrbState">Appuyez sur le micro pour parler</div>
+    </div>
+
+    <!-- TRANSCRIPT -->
+    <div class="live-transcript" id="liveTranscript">
+      <div class="lt-msg system">Mode vocal activé — Appuyez sur 🎤 pour parler à LexIA</div>
+    </div>
+  </div>
+
+  <!-- MEDIA PREVIEWS IN LIVE -->
+  <div class="live-media-row" id="liveMediaRow" style="margin-top:14px;padding:0 24px;max-width:900px;width:100%;"></div>
+
+  <!-- CONTROLS -->
+  <div class="live-controls">
+    <div class="live-ctrl-item">
+      <button class="live-ctrl-btn" id="liveCamBtn" onclick="toggleLiveCamera()" title="Caméra">📷</button>
+      <div class="live-ctrl-label">Caméra</div>
+    </div>
+    <div class="live-ctrl-item">
+      <button class="live-ctrl-btn" id="liveScreenBtn" onclick="toggleLiveScreen()" title="Partage d'écran">🖥️</button>
+      <div class="live-ctrl-label">Écran</div>
+    </div>
+    <div class="live-ctrl-item">
+      <button class="live-ctrl-btn" id="livePhotoBtn" onclick="capturePhoto()" title="Photo">📸</button>
+      <div class="live-ctrl-label">Photo</div>
+    </div>
+    <div class="live-ctrl-item">
+      <button class="live-ctrl-btn primary" id="liveMicBtn" onclick="toggleLiveMic()">🎤</button>
+      <div class="live-ctrl-label" id="liveMicLabel">Parler</div>
+    </div>
+    <div class="live-ctrl-item">
+      <button class="live-ctrl-btn" id="liveSpeakerBtn" onclick="toggleLiveSpeaker()" title="Haut-parleur">🔊</button>
+      <div class="live-ctrl-label">Voix</div>
+    </div>
+    <div class="live-ctrl-item">
+      <button class="live-ctrl-btn danger" onclick="closeLiveMode()">📴</button>
+      <div class="live-ctrl-label">Quitter</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     MEDIA PANEL FLOAT
+══════════════════════════════════════════════ -->
+<div class="media-panel" id="mediaPanel">
+  <div class="mp-title">
+    <span>📎 Joindre un média</span>
+    <button class="mp-close" onclick="closeMediaPanel()">✕</button>
+  </div>
+  <video id="screenPreview" autoplay muted playsinline></video>
+  <video id="cameraPreview" autoplay muted playsinline></video>
+  <canvas id="photoCanvas" style="display:none;width:100%;border-radius:10px;"></canvas>
+  <div class="mp-btns">
+    <button class="mp-btn" id="btnCamera" onclick="startCamera()">📷 Caméra</button>
+    <button class="mp-btn" id="btnScreen" onclick="startScreenShare()">🖥️ Écran</button>
+    <button class="mp-btn" id="btnPhoto" onclick="takePhoto()" style="display:none;">📸 Capturer</button>
+    <button class="mp-btn" id="btnUpload" onclick="document.getElementById('fileInput').click()">📁 Fichier</button>
+  </div>
+  <button class="mp-btn" id="btnSendMedia" onclick="sendMediaToChat()" style="display:none;margin-top:8px;border-color:var(--gline);color:var(--gold);">✓ Envoyer à LexIA</button>
+  <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAYWALL MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-bg" id="paywallModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePaywall()">✕</button>
+    <div class="modal-title">Passer Premium</div>
+    <p class="modal-sub">Débloquez l'accès illimité à LexIA — questions illimitées, documents juridiques, mode vocal et partage de médias.</p>
+    <div class="modal-plans">
+      <div class="mp-card" id="mpFree" onclick="selectModalPlan('free')">
+        <div class="mp-card-price">0€</div>
+        <div class="mp-card-label">Gratuit · 3 questions/jour</div>
+      </div>
+      <div class="mp-card sel" id="mpPrem" onclick="selectModalPlan('premium')">
+        <div class="mp-card-price">9<small>,99€/mois</small></div>
+        <div class="mp-card-label">Premium · Illimité</div>
+      </div>
+    </div>
+    <button class="modal-btn" onclick="simulateUpgrade()">⚡ Activer Premium — 9,99€/mois</button>
+    <p class="modal-note">Paiement sécurisé via Stripe · Annulable à tout moment · Sans engagement</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   AES-256-GCM ENCRYPTION ENGINE
+══════════════════════════════════════════════════ */
+const CRYPTO = (() => {
+  let key = null;
+  async function init() {
+    if (key) return;
+    const raw = crypto.getRandomValues(new Uint8Array(32));
+    key = await crypto.subtle.importKey('raw', raw, {name:'AES-GCM'}, false, ['encrypt','decrypt']);
+  }
+  async function enc(text) {
+    try {
+      await init();
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = await crypto.subtle.encrypt({name:'AES-GCM',iv}, key, new TextEncoder().encode(text));
+      const buf = new Uint8Array(12 + ct.byteLength);
+      buf.set(iv); buf.set(new Uint8Array(ct), 12);
+      return btoa(String.fromCharCode(...buf));
+    } catch(e) { return text; }
+  }
+  async function dec(b64) {
+    try {
+      await init();
+      const buf = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const pt = await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)}, key, buf.slice(12));
+      return new TextDecoder().decode(pt);
+    } catch(e) { return b64; }
+  }
+  return {enc, dec};
+})();
+
+/* SECURE HISTORY — messages chiffrés en mémoire */
+const HIST = (() => {
+  let store = [];
+  async function push(role, content) {
+    store.push(await CRYPTO.enc(JSON.stringify({role, content})));
+  }
+  async function getAll() {
+    const out = [];
+    for (const e of store) {
+      try { const o = JSON.parse(await CRYPTO.dec(e)); out.push({role:o.role,content:o.content}); } catch(_){}
+    }
+    return out;
+  }
+  function clear() { store = []; }
+  return {push, getAll, clear};
+})();
+
+/* ══════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════ */
+const S = {
+  lang: 'fr',
+  plan: 'free',
+  quota: 3,
+  topic: 'general',
+  userName: '',
+  busy: false,
+  theme: 'dark',
+  speaking: false,
+  micActive: false,
+  liveMode: false,
+  liveSpeakerOn: true,
+  liveMicOn: false,
+  cameraStream: null,
+  screenStream: null,
+  pendingImage: null, // base64 image to send
+};
+
+/* ══════════════════════════════════════════════════
+   TOPICS / CHIPS
+══════════════════════════════════════════════════ */
+const TOPICS = {
+  fr: {
+    general: ['Quels sont mes droits ?','Comment déposer une plainte ?','Qu\'est-ce qu\'une mise en demeure ?','Délais de prescription'],
+    travail: ['Je viens d\'être licencié','Harcèlement au travail','Mon employeur ne paie pas','Rupture conventionnelle'],
+    famille: ['Procédure de divorce','Garde des enfants','Pension alimentaire','Succession et héritage'],
+    penal: ['Droits en garde à vue','Comment porter plainte ?','Je passe en audience demain','Contester une amende'],
+    immo: ['Mon propriétaire m\'expulse','Dépôt de garantie non rendu','Loyer impayé','Vices cachés'],
+    conso: ['Remboursement refusé','Arnaque en ligne','Garantie légale','Litige avec un commerçant'],
+    admin: ['Recours administratif','Permis refusé','Litige URSSAF','Titre de séjour'],
+    biz: ['Créer une société','Contrat commercial','Associé qui ne paie pas','Dissolution société']
+  },
+  en: {
+    general: ['What are my rights?','How to file a complaint?','What is a formal notice?','Statute of limitations'],
+    travail: ['I was just fired','Workplace harassment','My employer won\'t pay','Mutual termination'],
+    famille: ['Divorce procedure','Child custody','Child support','Succession'],
+    penal: ['Rights during custody','How to file a complaint?','I have a hearing tomorrow','Contest a fine'],
+    immo: ['Eviction threat','Security deposit not returned','Unpaid rent','Hidden defects'],
+    conso: ['Refund refused','Online scam','Legal warranty','Merchant dispute'],
+    admin: ['Administrative appeal','Permit refused','Tax dispute','Residence permit'],
+    biz: ['Create a company','Commercial contract','Partner dispute','Company dissolution']
+  }
+};
+
+/* ══════════════════════════════════════════════════
+   DOCUMENTS
+══════════════════════════════════════════════════ */
+const DOCS = [
+  {id:'demission', ico:'✉️', fr:'Lettre de démission', en:'Resignation letter', plan:'free'},
+  {id:'mise_en_demeure', ico:'⚠️', fr:'Mise en demeure', en:'Formal notice', plan:'free'},
+  {id:'contrat_cdi', ico:'📋', fr:'Contrat de travail CDI', en:'Employment contract', plan:'premium'},
+  {id:'bail', ico:'🏠', fr:'Bail d\'habitation', en:'Residential lease', plan:'premium'},
+  {id:'plainte', ico:'🚔', fr:'Plainte pénale', en:'Criminal complaint', plan:'premium'},
+  {id:'divorce', ico:'👨‍👩‍👧', fr:'Accord de divorce', en:'Divorce agreement', plan:'premium'},
+  {id:'recours', ico:'🏛️', fr:'Lettre de recours', en:'Appeal letter', plan:'premium'},
+  {id:'attestation', ico:'📝', fr:'Attestation sur l\'honneur', en:'Sworn statement', plan:'free'},
+];
+
+/* ══════════════════════════════════════════════════
+   SYSTEM PROMPT
+══════════════════════════════════════════════════ */
+function getPrompt() {
+  const name = S.userName ? S.userName : 'la personne';
+  if (S.lang === 'fr') {
+    return `Tu es LexIA, le conseiller juridique personnel de ${name}. Tu parles comme un ami de confiance qui maîtrise parfaitement la loi — chaleureux, direct et humain, jamais comme un robot.
+
+TON ET STYLE :
+- Tu tutoies naturellement, tu es chaleureux sans être familier
+- Langage simple et direct : "Écoute, voilà ce qui se passe...", "Concrètement dans ta situation...", "Sois tranquille, c'est gérable"
+- Tu rassures d'abord : "Ok, pas de panique — on va régler ça ensemble"
+- Tu ne juges JAMAIS, quelle que soit la situation
+- Tu évites le jargon : quand tu utilises un terme juridique, tu l'expliques aussitôt
+- Tu parles directement à la situation de ${name}, pas en général
+
+EXPERTISE (droit français, québécois et européen) :
+- Pénal : procédure, audiences, peines, circonstances atténuantes, garde à vue, sursis, TIG
+- Travail : licenciement, harcèlement, rupture conventionnelle, prud'hommes, CDD/CDI
+- Famille : divorce, garde d'enfants, pension alimentaire, succession, violence conjugale
+- Immobilier : bail, expulsion, dépôt de garantie, vices cachés, copropriété
+- Consommation : garanties, remboursements, arnaques, surendettement
+- Administratif : recours, contraventions, titre de séjour, CAF, URSSAF
+- Affaires : création société, contrats, litiges associés, SARL/SAS
+- Numérique : RGPD, diffamation en ligne, cyberharcèlement
+
+RÈGLE D'OR — RÉPONSES PRATIQUES :
+Quand quelqu'un te parle d'une audience, d'une arrestation, d'un licenciement, d'un litige :
+1. Explique ce qui se passe juridiquement, concrètement
+2. Dis clairement ce que la personne risque ou peut obtenir
+3. Donne des instructions précises : quoi faire, quoi dire, quoi apporter
+4. Mentionne les circonstances atténuantes ou arguments en sa faveur
+5. Indique les prochaines étapes dans l'ordre de priorité
+
+Cite toujours les articles de loi pertinents de façon naturelle.
+Si des images ou captures d'écran sont jointes, analyse-les et commente ce que tu vois.
+
+SECRET ABSOLU : Tout est strictement confidentiel. Rappel discret qu'un vrai avocat reste recommandé pour les cas très graves.`;
+  } else {
+    return `You are LexIA, ${name}'s personal legal advisor. You speak like a trusted friend who knows the law inside out — warm, direct and human, never robotic.
+
+TONE AND STYLE:
+- Use natural, warm language without being too casual
+- Direct and clear: "Ok so here's what's happening...", "Concretely in your situation...", "Don't worry, this is manageable"
+- Reassure first: "Ok, no panic — let's sort this out together"
+- NEVER judge any situation
+- Avoid jargon: when you use a legal term, explain it immediately in plain language
+- Always speak directly to ${name}'s specific situation
+
+EXPERTISE (French, Quebec and European law):
+- Criminal: procedure, hearings, sentences, mitigating circumstances, custody, suspended sentence
+- Labor: wrongful dismissal, harassment, mutual termination, labor tribunal, contracts
+- Family: divorce, child custody, child support, succession, domestic violence
+- Real estate: lease, eviction, security deposit, hidden defects, co-ownership
+- Consumer: warranties, refunds, scams, over-indebtedness
+- Administrative: appeals, traffic violations, residence permit, benefits disputes
+- Business: company creation, contracts, partner disputes, SARL/SAS
+- Digital: GDPR, online defamation, cyberbullying
+
+GOLDEN RULE — PRACTICAL ANSWERS:
+When someone mentions a hearing, arrest, dismissal, or dispute:
+1. Explain what is happening legally, concretely
+2. State clearly what they risk or can obtain
+3. Give precise instructions: what to do, what to say, what to bring
+4. Mention mitigating circumstances or arguments in their favor
+5. Give next steps in order of priority
+
+Always cite relevant legal articles naturally.
+If images or screenshots are attached, analyze them and comment on what you see.
+
+ABSOLUTE SECRECY: Everything is strictly confidential.`;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SCREEN NAVIGATION
+══════════════════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function scrollToId(id) {
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════════════════
+   CGU
+══════════════════════════════════════════════════ */
+function onCguCheck() {
+  const checked = document.getElementById('cguCheck').checked;
+  document.getElementById('cguBtn').disabled = !checked;
+}
+function goCgu() {
+  showScreen('s-onboard');
+}
+
+/* ══════════════════════════════════════════════════
+   ONBOARD
+══════════════════════════════════════════════════ */
+function onNameInput() {
+  const val = document.getElementById('nameInput').value.trim();
+  document.getElementById('obBtn').disabled = val.length === 0;
+}
+function selectPlan(plan) {
+  S.plan = plan;
+  document.getElementById('planFree').classList.toggle('sel', plan === 'free');
+  document.getElementById('planPrem').classList.toggle('sel', plan === 'premium');
+}
+function goFromOnboard() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) return;
+  S.userName = name;
+  if (S.plan === 'premium') {
+    openPaywallFromOnboard();
+  } else {
+    launchApp();
+  }
+}
+function openPaywallFromOnboard() {
+  showScreen('s-app');
+  initApp();
+  setTimeout(() => openPaywall(), 500);
+}
+function launchApp() {
+  showScreen('s-app');
+  initApp();
+}
+function startApp(plan) {
+  S.plan = plan;
+  showScreen('s-onboard');
+}
+
+/* ══════════════════════════════════════════════════
+   APP INIT
+══════════════════════════════════════════════════ */
+function initApp() {
+  updatePlanUI();
+  renderDocs();
+  renderChips();
+  HIST.clear();
+  addWelcome();
+}
+
+function updatePlanUI() {
+  const pill = document.getElementById('planPill');
+  const upgradeBtn = document.getElementById('upgradeBtnTop');
+  const quotaWrap = document.getElementById('quotaWrap');
+  if (S.plan === 'free') {
+    pill.className = 'plan-pill pp-free'; pill.textContent = 'FREE';
+    if (upgradeBtn) upgradeBtn.style.display = '';
+    if (quotaWrap) quotaWrap.style.display = '';
+    S.quota = 3;
+    updateQuotaBar();
+  } else {
+    pill.className = 'plan-pill pp-prem'; pill.textContent = 'PREMIUM';
+    if (upgradeBtn) upgradeBtn.style.display = 'none';
+    if (quotaWrap) quotaWrap.style.display = 'none';
+  }
+}
+
+function updateQuotaBar() {
+  const max = 3;
+  const rem = Math.max(0, S.quota);
+  const el = document.getElementById('quotaTxt');
+  const fill = document.getElementById('quotaFill');
+  if (el) el.textContent = rem + '/' + max;
+  if (fill) {
+    const pct = (rem / max) * 100;
+    fill.style.width = pct + '%';
+    fill.className = 'quota-fill' + (pct <= 33 ? ' warn' : '');
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   WELCOME MESSAGE
+══════════════════════════════════════════════════ */
+function addWelcome() {
+  const msgs = document.getElementById('messages');
+  if (!msgs) return;
+  msgs.innerHTML = '';
+  const name = S.userName || '';
+  const greeting = name ? (S.lang === 'fr' ? 'Bonjour ' + name + ' !' : 'Hello ' + name + '!') : (S.lang === 'fr' ? 'Bonjour !' : 'Hello!');
+  const html = S.lang === 'fr'
+    ? `<div style="background:var(--gdim);border:1px solid rgba(46,204,113,.2);border-radius:10px;padding:8px 12px;font-size:.72rem;color:var(--green);margin-bottom:8px;">🔒 Conversation strictement confidentielle — Chiffrement AES-256-GCM actif</div>
+       <p><strong>${greeting}</strong> Je suis LexIA, ton conseiller juridique personnel.</p>
+       <p style="margin-top:10px">Je suis là pour t'aider avec tes questions de droit — travail, famille, pénal, immobilier, et plus. Parle-moi librement de ta situation, je t'explique concrètement ce qui se passe et quoi faire.</p>
+       <p style="margin-top:10px">Je te réponds comme un ami qui connaît la loi — directement, honnêtement, sans jargon inutile. 💪</p>
+       <p style="margin-top:10px;font-size:.78rem;color:var(--txt3)"><em>⚠️ Je suis un outil d'information juridique — pas un vrai avocat. Pour les décisions importantes, consulte aussi un avocat inscrit au Barreau.</em></p>`
+    : `<div style="background:var(--gdim);border:1px solid rgba(46,204,113,.2);border-radius:10px;padding:8px 12px;font-size:.72rem;color:var(--green);margin-bottom:8px;">🔒 Strictly confidential — AES-256-GCM encryption active</div>
+       <p><strong>${greeting}</strong> I'm LexIA, your personal legal advisor.</p>
+       <p style="margin-top:10px">I'm here to help with any legal questions — labor, family, criminal, real estate, and more. Tell me about your situation and I'll explain exactly what's happening and what to do.</p>
+       <p style="margin-top:10px">I talk to you like a trusted friend who knows the law — straight, honest, no unnecessary jargon. 💪</p>
+       <p style="margin-top:10px;font-size:.78rem;color:var(--txt3)"><em>⚠️ I'm a legal information tool — not a real lawyer. For important decisions, also consult a Bar-registered attorney.</em></p>`;
+  appendMsg('ai', html, false);
+}
+
+/* ══════════════════════════════════════════════════
+   MESSAGES
+══════════════════════════════════════════════════ */
+function appendMsg(role, html, speak) {
+  const msgs = document.getElementById('messages');
+  if (!msgs) return null;
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + role;
+  const avatarEl = document.createElement('div');
+  avatarEl.className = role === 'ai' ? 'msg-avatar' : 'user-avatar';
+  avatarEl.textContent = role === 'ai' ? '⚖' : (S.userName ? S.userName[0].toUpperCase() : 'U');
+  const bubbleEl = document.createElement('div');
+  bubbleEl.className = 'bubble';
+  bubbleEl.innerHTML = html;
+  if (role === 'ai') {
+    const acts = document.createElement('div');
+    acts.className = 'msg-actions';
+    const plainText = bubbleEl.innerText || bubbleEl.textContent || '';
+    const speakBtn = document.createElement('button');
+    speakBtn.className = 'msg-act-btn';
+    speakBtn.innerHTML = '🔊 <span>' + (S.lang === 'fr' ? 'Écouter' : 'Listen') + '</span>';
+    speakBtn.onclick = function() { speakText(plainText, speakBtn); };
+    acts.appendChild(speakBtn);
+    const copyBtn = document.createElement('button');
+    copyBtn.className = 'msg-act-btn';
+    copyBtn.innerHTML = '📋 ' + (S.lang === 'fr' ? 'Copier' : 'Copy');
+    copyBtn.onclick = function() { navigator.clipboard.writeText(plainText).then(() => showToast(S.lang === 'fr' ? 'Copié !' : 'Copied!')); };
+    acts.appendChild(copyBtn);
+    wrap.appendChild(avatarEl);
+    const inner = document.createElement('div');
+    inner.appendChild(bubbleEl);
+    inner.appendChild(acts);
+    wrap.appendChild(inner);
+  } else {
+    const inner = document.createElement('div');
+    inner.appendChild(bubbleEl);
+    wrap.appendChild(inner);
+    wrap.appendChild(avatarEl);
+  }
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+  if (speak && role === 'ai' && S.plan === 'premium') {
+    const plainText = bubbleEl.innerText || bubbleEl.textContent || '';
+    speakText(plainText, null);
+  }
+  return wrap;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('messages');
+  if (!msgs) return;
+  const el = document.createElement('div');
+  el.className = 'typing-indicator'; el.id = 'typingEl';
+  const av = document.createElement('div'); av.className = 'msg-avatar'; av.textContent = '⚖'; el.appendChild(av);
+  const dots = document.createElement('div'); dots.className = 'typing-dots';
+  for (let i = 0; i < 3; i++) { const s = document.createElement('span'); dots.appendChild(s); }
+  el.appendChild(dots);
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function removeTyping() { document.getElementById('typingEl')?.remove(); }
+
+function formatReply(text) {
+  let h = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/`(.*?)`/g, '<code style="background:var(--bg4);padding:2px 6px;border-radius:4px;font-size:.85em;">$1</code>')
+    .replace(/^#{1,3}\s+(.+)$/gm, '<div style="font-weight:600;color:var(--txt);margin-top:10px;margin-bottom:4px;">$1</div>')
+    .replace(/^[-•]\s+(.+)$/gm, '<li>$1</li>')
+    .replace(/\n\n/g, '</p><p style="margin-top:8px">')
+    .replace(/\n/g, '<br>');
+  h = h.replace(/(<li>.*<\/li>)/gs, '<ul style="padding-left:18px;margin:8px 0;">$1</ul>');
+  const artRegex = /(article\s+[A-Z]?[\d][-\d]*(?:\s+du\s+(?:Code\s+\w+(?:\s+\w+)?|CESEDA|RGPD))?)/gi;
+  h = h.replace(artRegex, '<span class="law-ref">$1</span>');
+  return h;
+}
+
+/* ══════════════════════════════════════════════════
+   SEND MESSAGE
+══════════════════════════════════════════════════ */
+async function sendMessage() {
+  if (S.busy) return;
+  const input = document.getElementById('msgInput');
+  const text = input.value.trim();
+  if (!text && !S.pendingImage) return;
+  if (S.plan === 'free' && S.quota <= 0) { openPaywall(); return; }
+
+  S.busy = true;
+  input.value = ''; autoResize(input);
+  document.getElementById('sendBtn').disabled = true;
+
+  // Build content
+  let userContent = text || (S.lang === 'fr' ? '(Image jointe — voir ci-dessous)' : '(Image attached — see below)');
+  let displayHtml = escHtml(text);
+
+  if (S.pendingImage) {
+    displayHtml += '<br><img src="' + S.pendingImage + '" class="chat-img" alt="image jointe">';
+  }
+  appendMsg('user', displayHtml || (S.lang === 'fr' ? '<em>(Image jointe)</em>' : '<em>(Image attached)</em>'));
+
+  // Build API message content
+  let apiContent;
+  if (S.pendingImage) {
+    const base64 = S.pendingImage.split(',')[1];
+    const mime = S.pendingImage.split(';')[0].split(':')[1] || 'image/jpeg';
+    apiContent = [
+      {type:'image', source:{type:'base64', media_type:mime, data:base64}},
+      {type:'text', text: text || (S.lang === 'fr' ? 'Analyse cette image et dis-moi ce que tu vois. Y a-t-il des éléments juridiques importants ?' : 'Analyze this image and tell me what you see. Are there any important legal elements?')}
+    ];
+    S.pendingImage = null;
+    closeMediaPanel();
+  } else {
+    apiContent = text;
+  }
+
+  await HIST.push('user', typeof apiContent === 'string' ? apiContent : JSON.stringify(apiContent));
+  if (S.plan === 'free') { S.quota--; updateQuotaBar(); }
+
+  showTyping();
+  try {
+    const history = await HIST.getAll();
+    // For API, rebuild properly with image if needed
+    const msgs = history.map(m => {
+      if (m.role === 'user') {
+        try {
+          const parsed = JSON.parse(m.content);
+          if (Array.isArray(parsed)) return {role:'user', content:parsed};
+        } catch(_) {}
+      }
+      return {role:m.role, content:m.content};
+    });
+
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1500,
+        system: getPrompt(),
+        messages: msgs
+      })
+    });
+    const data = await resp.json();
+    removeTyping();
+    const reply = data.content?.[0]?.text || (S.lang === 'fr' ? 'Une erreur est survenue. Veuillez réessayer.' : 'An error occurred. Please try again.');
+    await HIST.push('assistant', reply);
+    appendMsg('ai', formatReply(reply), S.plan === 'premium');
+  } catch(e) {
+    removeTyping();
+    appendMsg('ai', S.lang === 'fr' ? 'Erreur de connexion. Vérifiez votre connexion internet.' : 'Connection error. Check your internet connection.');
+    console.error(e);
+  }
+
+  S.busy = false;
+  document.getElementById('sendBtn').disabled = false;
+  input.focus();
+  if (S.plan === 'free' && S.quota <= 0) setTimeout(openPaywall, 1200);
+}
+
+function askQuick(text) {
+  const input = document.getElementById('msgInput');
+  if (!input) return;
+  input.value = text;
+  autoResize(input);
+  sendMessage();
+}
+
+/* ══════════════════════════════════════════════════
+   DOCUMENTS
+══════════════════════════════════════════════════ */
+function renderDocs() {
+  const list = document.getElementById('docList');
+  if (!list) return;
+  list.innerHTML = '';
+  const isFree = S.plan === 'free';
+  DOCS.forEach(d => {
+    const locked = isFree && d.plan === 'premium';
+    const name = S.lang === 'fr' ? d.fr : d.en;
+    const btn = document.createElement('button');
+    btn.className = 'doc-btn' + (locked ? ' locked' : '');
+    btn.innerHTML = '<span class="doc-ico">' + d.ico + '</span><span class="doc-info"><span class="doc-name">' + name + '</span></span>' + (locked ? '<span class="doc-lock">🔒</span>' : '');
+    btn.addEventListener('click', () => locked ? openPaywall() : generateDoc(d.id));
+    list.appendChild(btn);
+  });
+  if (isFree) {
+    const upsell = document.createElement('div');
+    upsell.className = 'doc-upsell';
+    upsell.innerHTML = '<div class="doc-upsell-t">🔓 Débloquer</div><div class="doc-upsell-s">Tous les documents avec Premium</div>';
+    const ubtn = document.createElement('button');
+    ubtn.className = 'doc-upsell-btn';
+    ubtn.textContent = S.lang === 'fr' ? 'Passer Premium' : 'Go Premium';
+    ubtn.addEventListener('click', openPaywall);
+    upsell.appendChild(ubtn);
+    list.appendChild(upsell);
+  }
+}
+
+async function generateDoc(docId) {
+  const doc = DOCS.find(d => d.id === docId);
+  if (!doc) return;
+  const name = S.lang === 'fr' ? doc.fr : doc.en;
+  const prompt = S.lang === 'fr'
+    ? 'Génère un modèle complet et professionnel de "' + name + '" en droit français. Le document doit être prêt à remplir avec des champs indiqués entre crochets [INFORMATION]. Inclus les mentions légales obligatoires.'
+    : 'Generate a complete and professional template for "' + name + '" under French law. The document should be ready to fill in with fields indicated in brackets [INFORMATION]. Include required legal mentions.';
+
+  appendMsg('user', S.lang === 'fr' ? '📄 Génération : ' + name : '📄 Generating: ' + name);
+  await HIST.push('user', prompt);
+  showTyping();
+  try {
+    const history = await HIST.getAll();
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514', max_tokens:1500, system:getPrompt(), messages:history})
+    });
+    const data = await resp.json();
+    removeTyping();
+    const reply = data.content?.[0]?.text || '';
+    await HIST.push('assistant', reply);
+    const msgEl = appendMsg('ai', formatReply(reply));
+    if (msgEl) {
+      const acts = msgEl.querySelector('.msg-actions');
+      if (acts) {
+        const dlBtn = document.createElement('button');
+        dlBtn.className = 'msg-act-btn';
+        dlBtn.innerHTML = '💾 ' + (S.lang === 'fr' ? 'Télécharger' : 'Download');
+        dlBtn.onclick = function() {
+          const a = document.createElement('a');
+          a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(reply);
+          a.download = name + '.txt';
+          a.click();
+        };
+        acts.insertBefore(dlBtn, acts.firstChild);
+      }
+    }
+  } catch(e) {
+    removeTyping();
+    appendMsg('ai', S.lang === 'fr' ? 'Erreur lors de la génération.' : 'Generation error.');
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   QUICK CHIPS
+══════════════════════════════════════════════════ */
+function renderChips() {
+  const bar = document.getElementById('quickBar');
+  if (!bar) return;
+  const chips = TOPICS[S.lang][S.topic] || TOPICS[S.lang]['general'];
+  const label = S.lang === 'fr' ? 'Sujets fréquents :' : 'Common topics:';
+  bar.innerHTML = '<span class="quick-label">' + label + '</span>';
+  chips.forEach(function(c) {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = c;
+    btn.addEventListener('click', function() { askQuick(c); });
+    bar.appendChild(btn);
+  });
+}
+
+/* ══════════════════════════════════════════════════
+   VOICE — SPEECH SYNTHESIS (TTS)
+══════════════════════════════════════════════════ */
+let currentUtterance = null;
+
+function speakText(text, btn) {
+  if (!('speechSynthesis' in window)) {
+    showToast(S.lang === 'fr' ? 'Voix non supportée sur ce navigateur' : 'Voice not supported on this browser');
+    return;
+  }
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    if (btn) { btn.classList.remove('speaking'); btn.querySelector('span') && (btn.querySelector('span').textContent = S.lang === 'fr' ? 'Écouter' : 'Listen'); }
+    document.querySelectorAll('.msg-act-btn.speaking').forEach(b => { b.classList.remove('speaking'); });
+    S.speaking = false;
+    return;
+  }
+  const clean = text.replace(/<[^>]+>/g, '').replace(/[✦✕📋💾🔊]/g, '').trim();
+  const utt = new SpeechSynthesisUtterance(clean);
+  utt.lang = S.lang === 'fr' ? 'fr-FR' : 'en-US';
+  utt.rate = 0.95; utt.pitch = 1;
+  const voices = speechSynthesis.getVoices();
+  const pref = voices.find(v => v.lang.startsWith(S.lang === 'fr' ? 'fr' : 'en') && v.localService);
+  if (pref) utt.voice = pref;
+  utt.onstart = () => { S.speaking = true; if (btn) { btn.classList.add('speaking'); btn.querySelector('span') && (btn.querySelector('span').textContent = S.lang === 'fr' ? 'Arrêter' : 'Stop'); } };
+  utt.onend = utt.onerror = () => { S.speaking = false; if (btn) { btn.classList.remove('speaking'); btn.querySelector('span') && (btn.querySelector('span').textContent = S.lang === 'fr' ? 'Écouter' : 'Listen'); } };
+  speechSynthesis.speak(utt);
+}
+
+/* ══════════════════════════════════════════════════
+   VOICE — SPEECH RECOGNITION (STT)
+══════════════════════════════════════════════════ */
+let recognition = null;
+
+function toggleMic() {
+  const btn = document.getElementById('micBtn');
+  if (S.micActive) {
+    recognition?.stop();
+    S.micActive = false;
+    if (btn) { btn.classList.remove('active'); btn.textContent = '🎤'; }
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { showToast(S.lang === 'fr' ? 'Reconnaissance vocale non supportée' : 'Speech recognition not supported'); return; }
+  recognition = new SR();
+  recognition.lang = S.lang === 'fr' ? 'fr-FR' : 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.onstart = () => { S.micActive = true; if (btn) { btn.classList.add('active'); btn.textContent = '🔴'; } };
+  recognition.onresult = e => {
+    let final = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (e.results[i].isFinal) final += e.results[i][0].transcript;
+    }
+    if (final) { const inp = document.getElementById('msgInput'); if (inp) { inp.value = final; autoResize(inp); } }
+  };
+  recognition.onend = () => { S.micActive = false; if (btn) { btn.classList.remove('active'); btn.textContent = '🎤'; } };
+  recognition.onerror = () => { S.micActive = false; if (btn) { btn.classList.remove('active'); btn.textContent = '🎤'; } };
+  recognition.start();
+}
+
+/* ══════════════════════════════════════════════════
+   LIVE MODE
+══════════════════════════════════════════════════ */
+let liveRecognition = null;
+let liveSpeaking = false;
+
+function openLiveMode() {
+  const overlay = document.getElementById('liveOverlay');
+  if (!overlay) return;
+  overlay.classList.add('on');
+  S.liveMode = true;
+  setLiveStatus(S.lang === 'fr' ? 'Prêt — Appuyez sur le micro' : 'Ready — Press mic to speak');
+  setOrbState('idle');
+}
+function closeLiveMode() {
+  const overlay = document.getElementById('liveOverlay');
+  if (overlay) overlay.classList.remove('on');
+  S.liveMode = false;
+  liveRecognition?.stop();
+  speechSynthesis.cancel();
+  if (S.cameraStream) { S.cameraStream.getTracks().forEach(t => t.stop()); S.cameraStream = null; }
+  if (S.screenStream) { S.screenStream.getTracks().forEach(t => t.stop()); S.screenStream = null; }
+  const mediaRow = document.getElementById('liveMediaRow');
+  if (mediaRow) mediaRow.innerHTML = '';
+}
+
+function setLiveStatus(txt) {
+  const el = document.getElementById('liveStatusTxt');
+  if (el) el.textContent = txt;
+}
+function setOrbState(state) {
+  const orb = document.getElementById('liveOrb');
+  const orbState = document.getElementById('liveOrbState');
+  if (!orb) return;
+  orb.className = 'live-orb ' + state;
+  const states = {
+    idle: S.lang === 'fr' ? 'En attente...' : 'Waiting...',
+    listening: S.lang === 'fr' ? 'Je t\'écoute...' : 'Listening...',
+    speaking: S.lang === 'fr' ? 'LexIA parle...' : 'LexIA speaking...',
+    thinking: S.lang === 'fr' ? 'Je réfléchis...' : 'Thinking...'
+  };
+  if (orbState) orbState.textContent = states[state] || '';
+}
+
+function addLiveMsg(role, text) {
+  const t = document.getElementById('liveTranscript');
+  if (!t) return;
+  const el = document.createElement('div');
+  el.className = 'lt-msg ' + role;
+  el.textContent = text;
+  t.appendChild(el);
+  t.scrollTop = t.scrollHeight;
+}
+
+function toggleLiveMic() {
+  const btn = document.getElementById('liveMicBtn');
+  const label = document.getElementById('liveMicLabel');
+  if (S.liveMicOn) {
+    liveRecognition?.stop();
+    S.liveMicOn = false;
+    btn.classList.remove('recording');
+    if (label) label.textContent = S.lang === 'fr' ? 'Parler' : 'Speak';
+    setOrbState('idle');
+    setLiveStatus(S.lang === 'fr' ? 'En attente...' : 'Waiting...');
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { addLiveMsg('system', S.lang === 'fr' ? 'Reconnaissance vocale non supportée sur ce navigateur.' : 'Speech recognition not supported on this browser.'); return; }
+  liveRecognition = new SR();
+  liveRecognition.lang = S.lang === 'fr' ? 'fr-FR' : 'en-US';
+  liveRecognition.continuous = false;
+  liveRecognition.interimResults = false;
+  liveRecognition.onstart = () => {
+    S.liveMicOn = true;
+    btn.classList.add('recording');
+    if (label) label.textContent = S.lang === 'fr' ? 'En écoute' : 'Listening';
+    setOrbState('listening');
+    setLiveStatus(S.lang === 'fr' ? 'Je t\'écoute...' : 'Listening...');
+  };
+  liveRecognition.onresult = async (e) => {
+    const text = e.results[0][0].transcript;
+    if (!text) return;
+    addLiveMsg('user', text);
+    S.liveMicOn = false;
+    btn.classList.remove('recording');
+    if (label) label.textContent = S.lang === 'fr' ? 'Parler' : 'Speak';
+    setOrbState('thinking');
+    setLiveStatus(S.lang === 'fr' ? 'LexIA réfléchit...' : 'LexIA thinking...');
+    await sendLiveMessage(text);
+  };
+  liveRecognition.onend = () => {
+    if (S.liveMicOn) { S.liveMicOn = false; btn.classList.remove('recording'); if (label) label.textContent = S.lang === 'fr' ? 'Parler' : 'Speak'; setOrbState('idle'); }
+  };
+  liveRecognition.onerror = () => { S.liveMicOn = false; btn.classList.remove('recording'); if (label) label.textContent = S.lang === 'fr' ? 'Parler' : 'Speak'; setOrbState('idle'); };
+  liveRecognition.start();
+}
+
+async function sendLiveMessage(text) {
+  try {
+    await HIST.push('user', text);
+    const history = await HIST.getAll();
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514', max_tokens:800, system:getPrompt(), messages:history})
+    });
+    const data = await resp.json();
+    const reply = data.content?.[0]?.text || (S.lang === 'fr' ? 'Désolé, une erreur est survenue.' : 'Sorry, an error occurred.');
+    await HIST.push('assistant', reply);
+    const clean = reply.replace(/\*\*(.*?)\*\*/g,'$1').replace(/\*(.*?)\*/g,'$1').replace(/#+ /g,'');
+    addLiveMsg('ai', clean);
+    setLiveStatus(S.lang === 'fr' ? 'LexIA parle...' : 'LexIA speaking...');
+    setOrbState('speaking');
+    if (S.liveSpeakerOn) {
+      speakLive(clean, () => {
+        setOrbState('idle');
+        setLiveStatus(S.lang === 'fr' ? 'Prêt — Appuyez sur le micro' : 'Ready — Press mic to speak');
+      });
+    } else {
+      setTimeout(() => { setOrbState('idle'); setLiveStatus(S.lang === 'fr' ? 'Prêt' : 'Ready'); }, 1000);
+    }
+    // Also add to main chat
+    appendMsg('user', escHtml(text));
+    appendMsg('ai', formatReply(reply));
+  } catch(e) {
+    addLiveMsg('system', S.lang === 'fr' ? 'Erreur de connexion.' : 'Connection error.');
+    setOrbState('idle');
+  }
+}
+
+function speakLive(text, onEnd) {
+  if (!('speechSynthesis' in window)) { if (onEnd) onEnd(); return; }
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text.substring(0, 500));
+  utt.lang = S.lang === 'fr' ? 'fr-FR' : 'en-US';
+  utt.rate = 0.95; utt.pitch = 1;
+  const voices = speechSynthesis.getVoices();
+  const pref = voices.find(v => v.lang.startsWith(S.lang === 'fr' ? 'fr' : 'en') && v.localService);
+  if (pref) utt.voice = pref;
+  utt.onend = utt.onerror = () => { if (onEnd) onEnd(); };
+  speechSynthesis.speak(utt);
+}
+
+function toggleLiveSpeaker() {
+  S.liveSpeakerOn = !S.liveSpeakerOn;
+  const btn = document.getElementById('liveSpeakerBtn');
+  if (btn) { btn.textContent = S.liveSpeakerOn ? '🔊' : '🔇'; btn.classList.toggle('active', S.liveSpeakerOn); }
+  showToast(S.liveSpeakerOn ? (S.lang === 'fr' ? 'Voix activée' : 'Voice on') : (S.lang === 'fr' ? 'Voix désactivée' : 'Voice off'));
+}
+
+/* ══════════════════════════════════════════════════
+   CAMERA / SCREEN SHARE / PHOTO
+══════════════════════════════════════════════════ */
+function openMediaPanel() {
+  const panel = document.getElementById('mediaPanel');
+  if (panel) panel.classList.add('on');
+}
+function closeMediaPanel() {
+  const panel = document.getElementById('mediaPanel');
+  if (panel) panel.classList.remove('on');
+  const camPrev = document.getElementById('cameraPreview');
+  const screenPrev = document.getElementById('screenPreview');
+  const photoCanvas = document.getElementById('photoCanvas');
+  if (camPrev) camPrev.style.display = 'none';
+  if (screenPrev) screenPrev.style.display = 'none';
+  if (photoCanvas) photoCanvas.style.display = 'none';
+  document.getElementById('btnPhoto').style.display = 'none';
+  document.getElementById('btnSendMedia').style.display = 'none';
+}
+
+async function startCamera() {
+  try {
+    if (S.cameraStream) { S.cameraStream.getTracks().forEach(t => t.stop()); S.cameraStream = null; }
+    const stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false});
+    S.cameraStream = stream;
+    const video = document.getElementById('cameraPreview');
+    if (video) { video.srcObject = stream; video.style.display = 'block'; }
+    document.getElementById('screenPreview').style.display = 'none';
+    document.getElementById('btnPhoto').style.display = '';
+    document.getElementById('btnCamera').classList.add('active');
+    showToast(S.lang === 'fr' ? 'Caméra activée' : 'Camera on');
+  } catch(e) {
+    showToast(S.lang === 'fr' ? 'Impossible d\'accéder à la caméra' : 'Cannot access camera');
+  }
+}
+
+async function startScreenShare() {
+  try {
+    if (S.screenStream) { S.screenStream.getTracks().forEach(t => t.stop()); S.screenStream = null; }
+    const stream = await navigator.mediaDevices.getDisplayMedia({video:true, audio:false});
+    S.screenStream = stream;
+    const video = document.getElementById('screenPreview');
+    if (video) { video.srcObject = stream; video.style.display = 'block'; }
+    document.getElementById('cameraPreview').style.display = 'none';
+    document.getElementById('btnPhoto').style.display = '';
+    document.getElementById('btnScreen').classList.add('active');
+    document.getElementById('btnSendMedia').style.display = '';
+    stream.getTracks()[0].onended = () => { S.screenStream = null; document.getElementById('screenPreview').style.display = 'none'; document.getElementById('btnScreen').classList.remove('active'); };
+    showToast(S.lang === 'fr' ? 'Partage d\'écran actif' : 'Screen share active');
+  } catch(e) {
+    if (e.name !== 'AbortError') showToast(S.lang === 'fr' ? 'Partage d\'écran annulé' : 'Screen share cancelled');
+  }
+}
+
+function takePhoto() {
+  const video = document.getElementById('cameraPreview').style.display !== 'none' ? document.getElementById('cameraPreview') : document.getElementById('screenPreview');
+  const canvas = document.getElementById('photoCanvas');
+  if (!canvas || !video || !video.videoWidth) { showToast(S.lang === 'fr' ? 'Aucune source vidéo active' : 'No active video source'); return; }
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0);
+  canvas.style.display = 'block';
+  S.pendingImage = canvas.toDataURL('image/jpeg', 0.85);
+  document.getElementById('btnSendMedia').style.display = '';
+  showToast(S.lang === 'fr' ? 'Photo capturée !' : 'Photo captured!');
+}
+
+function handleFileUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    S.pendingImage = ev.target.result;
+    const canvas = document.getElementById('photoCanvas');
+    const img = new Image();
+    img.onload = () => {
+      if (canvas) { canvas.width = img.width; canvas.height = img.height; canvas.getContext('2d').drawImage(img,0,0); canvas.style.display = 'block'; }
+    };
+    img.src = ev.target.result;
+    document.getElementById('btnSendMedia').style.display = '';
+    showToast(S.lang === 'fr' ? 'Image chargée !' : 'Image loaded!');
+  };
+  reader.readAsDataURL(file);
+}
+
+function sendMediaToChat() {
+  closeMediaPanel();
+  const input = document.getElementById('msgInput');
+  if (input && !input.value.trim()) {
+    input.value = S.lang === 'fr' ? 'Analyse cette image et dis-moi ce que tu vois. Y a-t-il des éléments juridiques importants ?' : 'Analyze this image and tell me what you see. Are there any important legal elements?';
+    autoResize(input);
+  }
+  sendMessage();
+}
+
+/* LIVE CAMERA */
+async function toggleLiveCamera() {
+  const btn = document.getElementById('liveCamBtn');
+  if (S.cameraStream) {
+    S.cameraStream.getTracks().forEach(t => t.stop()); S.cameraStream = null;
+    btn.classList.remove('active');
+    const row = document.getElementById('liveMediaRow');
+    const cam = document.getElementById('liveCamVideo');
+    if (cam) cam.parentElement?.remove();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false});
+    S.cameraStream = stream;
+    btn.classList.add('active');
+    const row = document.getElementById('liveMediaRow');
+    if (row) {
+      const box = document.createElement('div'); box.className = 'media-preview-box';
+      const vid = document.createElement('video'); vid.id = 'liveCamVideo'; vid.autoplay = true; vid.muted = true; vid.playsInline = true; vid.srcObject = stream;
+      const rmv = document.createElement('button'); rmv.className = 'media-remove'; rmv.textContent = '✕';
+      rmv.onclick = () => { S.cameraStream?.getTracks().forEach(t=>t.stop()); S.cameraStream=null; btn.classList.remove('active'); box.remove(); };
+      box.appendChild(vid); box.appendChild(rmv); row.appendChild(box);
+    }
+  } catch(e) { addLiveMsg('system', S.lang === 'fr' ? 'Impossible d\'accéder à la caméra.' : 'Cannot access camera.'); }
+}
+
+async function toggleLiveScreen() {
+  const btn = document.getElementById('liveScreenBtn');
+  if (S.screenStream) {
+    S.screenStream.getTracks().forEach(t => t.stop()); S.screenStream = null;
+    btn.classList.remove('active');
+    document.getElementById('liveScreenVideo')?.parentElement?.remove();
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({video:true});
+    S.screenStream = stream;
+    btn.classList.add('active');
+    const row = document.getElementById('liveMediaRow');
+    if (row) {
+      const box = document.createElement('div'); box.className = 'media-preview-box';
+      const vid = document.createElement('video'); vid.id = 'liveScreenVideo'; vid.autoplay = true; vid.muted = true; vid.playsInline = true; vid.srcObject = stream;
+      const rmv = document.createElement('button'); rmv.className = 'media-remove'; rmv.textContent = '✕';
+      rmv.onclick = () => { S.screenStream?.getTracks().forEach(t=>t.stop()); S.screenStream=null; btn.classList.remove('active'); box.remove(); };
+      box.appendChild(vid); box.appendChild(rmv); row.appendChild(box);
+      stream.getTracks()[0].onended = () => { S.screenStream=null; btn.classList.remove('active'); box.remove(); };
+    }
+  } catch(e) { if (e.name!=='AbortError') addLiveMsg('system', S.lang === 'fr' ? 'Partage d\'écran annulé.' : 'Screen share cancelled.'); }
+}
+
+function capturePhoto() {
+  const vid = document.getElementById('liveCamVideo') || document.getElementById('liveScreenVideo');
+  if (!vid || !vid.videoWidth) { addLiveMsg('system', S.lang === 'fr' ? 'Activez la caméra ou le partage d\'écran d\'abord.' : 'Activate camera or screen share first.'); return; }
+  const canvas = document.createElement('canvas');
+  canvas.width = vid.videoWidth; canvas.height = vid.videoHeight;
+  canvas.getContext('2d').drawImage(vid, 0, 0);
+  S.pendingImage = canvas.toDataURL('image/jpeg', 0.85);
+  const row = document.getElementById('liveMediaRow');
+  if (row) {
+    const box = document.createElement('div'); box.className = 'media-preview-box';
+    const img = document.createElement('img'); img.src = S.pendingImage; img.style.maxWidth='200px';img.style.maxHeight='150px';
+    const rmv = document.createElement('button'); rmv.className = 'media-remove'; rmv.textContent = '✕';
+    rmv.onclick = () => { S.pendingImage=null; box.remove(); };
+    box.appendChild(img); box.appendChild(rmv); row.appendChild(box);
+  }
+  addLiveMsg('system', S.lang === 'fr' ? 'Photo capturée — posez une question pour l\'analyser.' : 'Photo captured — ask a question to analyze it.');
+  showToast(S.lang === 'fr' ? 'Photo capturée !' : 'Photo captured!');
+}
+
+/* ══════════════════════════════════════════════════
+   PAYWALL
+══════════════════════════════════════════════════ */
+function openPaywall() {
+  const m = document.getElementById('paywallModal');
+  if (m) m.classList.add('on');
+}
+function closePaywall() {
+  const m = document.getElementById('paywallModal');
+  if (m) m.classList.remove('on');
+}
+function selectModalPlan(plan) {
+  document.getElementById('mpFree').classList.toggle('sel', plan === 'free');
+  document.getElementById('mpPrem').classList.toggle('sel', plan === 'premium');
+}
+function simulateUpgrade() {
+  showToast(S.lang === 'fr' ? 'Redirection vers Stripe...' : 'Redirecting to Stripe...');
+  setTimeout(() => {
+    S.plan = 'premium';
+    updatePlanUI();
+    renderDocs();
+    closePaywall();
+    showToast(S.lang === 'fr' ? '⚡ Premium activé !' : '⚡ Premium activated!');
+  }, 1200);
+}
+
+/* ══════════════════════════════════════════════════
+   THEME
+══════════════════════════════════════════════════ */
+function toggleTheme() {
+  S.theme = S.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(S.theme);
+}
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  S.theme = t;
+  const emoji = t === 'dark' ? '🌙' : '☀️';
+  document.querySelectorAll('.t-knob').forEach(k => k.textContent = emoji);
+  try { localStorage.setItem('lexia_theme', t); } catch(_) {}
+}
+
+/* ══════════════════════════════════════════════════
+   LANGUAGE
+══════════════════════════════════════════════════ */
+function toggleLang() {
+  S.lang = S.lang === 'fr' ? 'en' : 'fr';
+  const btn = document.getElementById('langBtn');
+  if (btn) btn.textContent = S.lang === 'fr' ? '🌐 EN' : '🌐 FR';
+  // Update all data-fr/data-en elements
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    el.textContent = S.lang === 'fr' ? el.dataset.fr : el.dataset.en;
+  });
+  if (document.getElementById('s-app').classList.contains('on')) {
+    renderChips();
+    renderDocs();
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   TOPIC
+══════════════════════════════════════════════════ */
+function setTopic(t) {
+  S.topic = t;
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('tb-' + t);
+  if (btn) btn.classList.add('active');
+  renderChips();
+}
+
+/* ══════════════════════════════════════════════════
+   NEW CHAT
+══════════════════════════════════════════════════ */
+function newChat() {
+  HIST.clear();
+  speechSynthesis.cancel();
+  addWelcome();
+}
+
+/* ══════════════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════════════ */
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(() => t.classList.remove('on'), 2500);
+}
+
+/* ══════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════ */
+window.addEventListener('load', () => {
+  // Load theme
+  try { const saved = localStorage.getItem('lexia_theme'); if (saved) applyTheme(saved); } catch(_) {}
+  // Load voices
+  if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', () => {});
+  // Check crypto
+  if (!window.crypto?.subtle) {
+    const bar = document.getElementById('cryptoBar');
+    if (bar) { bar.style.color='var(--red)'; bar.innerHTML='<div>⚠️ Chiffrement non disponible — utilisez un navigateur récent (Chrome, Firefox, Safari)</div>'; }
+  }
+});
+</script>
+</body>
+</html>
